@@ -6,293 +6,149 @@
 <title>С Днём Рождения, Инесса! 🎉</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-  body {
-    background: linear-gradient(135deg, #2b1055, #4a154b, #1d2b64);
-    color: #fff;
-    min-height: 100vh;
-    padding: 30px 16px 100px;
-    overflow-x: hidden;
-  }
+  body { background: linear-gradient(135deg, #2b1055, #4a154b, #1d2b64); color: #fff; min-height: 100vh; padding: 30px 16px 100px; overflow-x: hidden; }
   .container { max-width: 480px; margin: 0 auto; text-align: center; }
   h1 { font-size: 2.1rem; margin-bottom: 8px; text-shadow: 0 2px 10px rgba(0,0,0,0.4); }
   h2 { font-size: 1.7rem; margin: 40px 0 8px; }
   .subtitle { color: #d8c8ff; font-size: 1rem; margin-bottom: 28px; }
-
-  .polaroid {
-    background: #fff;
-    color: #222;
-    padding: 14px 14px 18px;
-    border-radius: 12px;
-    margin-bottom: 28px;
-    box-shadow: 0 12px 25px rgba(0,0,0,0.35);
-    transition: transform 0.3s ease;
-  }
+  .polaroid { background: #fff; color: #222; padding: 14px 14px 18px; border-radius: 12px; margin-bottom: 28px; box-shadow: 0 12px 25px rgba(0,0,0,0.35); }
   .polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
   .polaroid:nth-child(even) { transform: rotate(1.5deg); }
-  .polaroid img {
-    width: 100%;
-    height: 360px;
-    object-fit: cover;
-    border-radius: 6px;
-    display: block;
-  }
-  .caption {
-    margin-top: 14px;
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: #2a2a2a;
-  }
-
-  .card {
-    background: rgba(25, 18, 55, 0.78);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 22px;
-    padding: 24px 20px;
-    margin-bottom: 24px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-  }
+  .polaroid img { width: 100%; height: 360px; object-fit: cover; border-radius: 6px; display: block; }
+  .caption { margin-top: 14px; font-size: 1.15rem; font-weight: 600; color: #2a2a2a; }
+  .card { background: rgba(25, 18, 55, 0.78); border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 24px 20px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
   .card h3 { font-size: 1.35rem; margin-bottom: 10px; }
   .card p { color: #dcd6f7; font-size: 0.98rem; line-height: 1.5; margin-bottom: 18px; }
-
-  .btn {
-    width: 100%;
-    padding: 15px 20px;
-    border: none;
-    border-radius: 50px;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #fff;
-    cursor: pointer;
-    transition: transform 0.15s, opacity 0.2s;
-  }
+  .btn { width: 100%; padding: 15px 20px; border: none; border-radius: 50px; font-size: 1.05rem; font-weight: 700; color: #fff; cursor: pointer; }
   .btn:active { transform: scale(0.96); }
   .btn-pink { background: linear-gradient(90deg, #ff2e93, #ff5e62); }
   .btn-teal { background: linear-gradient(90deg, #11998e, #38ef7d); color: #0a2e26; }
   .btn-purple { background: linear-gradient(90deg, #7f53ac, #647dee); }
-
-  .prediction-box {
-    margin-top: 16px;
-    padding: 16px;
-    background: rgba(255,255,255,0.08);
-    border-radius: 14px;
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: #ffd166;
-    display: none;
-  }
-
+  .prediction-box { margin-top: 16px; padding: 16px; background: rgba(255,255,255,0.08); border-radius: 14px; font-size: 1.05rem; font-weight: 600; color: #ffd166; display: none; }
   .game-stats { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 10px; color: #ffd166; }
-  .game-area {
-    position: relative;
-    width: 100%;
-    height: 240px;
-    background: rgba(15, 10, 35, 0.65);
-    border: 2px dashed rgba(255,255,255,0.2);
-    border-radius: 16px;
-    margin-bottom: 16px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .balloon {
-    position: absolute;
-    font-size: 2.4rem;
-    cursor: pointer;
-    user-select: none;
-    animation: floatUp 2.6s linear forwards;
-  }
-  @keyframes floatUp {
-    from { transform: translateY(250px); }
-    to { transform: translateY(-60px); }
-  }
-
-  .final-text {
-    font-size: 1.08rem;
-    line-height: 1.65;
-    color: #f3efff;
-    text-align: center;
-  }
-  .signature {
-    margin-top: 18px;
-    font-weight: 700;
-    color: #ff758c;
-    font-size: 1.1rem;
-  }
-
-  .music-btn {
-    position: fixed;
-    bottom: 22px;
-    left: 20px;
-    background: #ffd166;
-    color: #1f1a38;
-    border: none;
-    border-radius: 50px;
-    padding: 12px 20px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
-    cursor: pointer;
-    z-index: 999;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  #confetti-canvas {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    pointer-events: none;
-    z-index: 998;
-  }
+  .game-area { position: relative; width: 100%; height: 240px; background: rgba(15, 10, 35, 0.65); border: 2px dashed rgba(255,255,255,0.2); border-radius: 16px; margin-bottom: 16px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .balloon { position: absolute; font-size: 2.5rem; cursor: pointer; user-select: none; animation: floatUp 2.6s linear forwards; padding: 8px; }
+  @keyframes floatUp { from { transform: translateY(250px); } to { transform: translateY(-60px); } }
+  .final-text { font-size: 1.08rem; line-height: 1.65; color: #f3efff; text-align: center; }
+  .signature { margin-top: 18px; font-weight: 700; color: #ff758c; font-size: 1.1rem; }
+  .music-btn { position: fixed; bottom: 22px; left: 20px; background: #ffd166; color: #1f1a38; border: none; border-radius: 50px; padding: 12px 20px; font-weight: 700; font-size: 0.95rem; box-shadow: 0 6px 20px rgba(0,0,0,0.4); cursor: pointer; z-index: 999; }
+  #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 998; }
 </style>
 </head>
 <body>
-
 <canvas id="confetti-canvas"></canvas>
-<audio id="bg-music" src="Сова Гроза.m4a" loop></audio>
-
+<audio id="bg-music" preload="auto" loop><source src="Сова%20Гроза.m4a" type="audio/mp4"><source src="Сова Гроза.m4a" type="audio/aac"></audio>
 <div class="container">
   <h1>С 16-летием, Инесса! 🎂</h1>
   <p class="subtitle">Самые яркие моменты вместе 📸</p>
-
-  <div class="polaroid"><img src="IMG_20261127_200119.jpg" alt="Момент 1"><div class="caption">✨ Момент 1 — Наши лучшие селфи</div></div>
-  <div class="polaroid"><img src="IMG_20261127_200133.jpg" alt="Момент 2"><div class="caption">🌙 Момент 2 — Вечерние прогулки</div></div>
-  <div class="polaroid"><img src="IMG_20261127_200141.jpg" alt="Момент 3"><div class="caption">🌅 Момент 3 — Атмосферный закат</div></div>
-  <div class="polaroid"><img src="IMG_20261127_200204.jpg" alt="Момент 4"><div class="caption">👑 Момент 4 — Самая красивая именинница</div></div>
-  <div class="polaroid"><img src="IMG_20261127_200217.jpg" alt="Момент 5"><div class="caption">💫 Момент 5 — Всегда на одной волне</div></div>
-  <div class="polaroid"><img src="IMG_20261127_200232.jpg" alt="Момент 6"><div class="caption">🔥 Момент 6 — Наш легендарный вайб</div></div>
-  <div class="polaroid"><img src="IMG_20261127_200240.jpg" alt="Момент 7"><div class="caption">🌿 Момент 7 — Летние воспоминания</div></div>
-  <div class="polaroid"><img src="IMG_20261127_200248.jpg" alt="Момент 8"><div class="caption">⚡ Момент 8 — Движ и смех до слёз</div></div>
-  <div class="polaroid"><img src="IMG_20261127_201243.jpg" alt="Момент 9"><div class="caption">🎈 Момент 9 — Праздник всегда с нами</div></div>
-
+  <div class="polaroid"><img src="IMG_20261127_200119.jpg" alt="1"><div class="caption">✨ Момент 1 — Наши лучшие селфи</div></div>
+  <div class="polaroid"><img src="IMG_20261127_200133.jpg" alt="2"><div class="caption">🌙 Момент 2 — Вечерние прогулки</div></div>
+  <div class="polaroid"><img src="IMG_20261127_200141.jpg" alt="3"><div class="caption">🌅 Момент 3 — Атмосферный закат</div></div>
+  <div class="polaroid"><img src="IMG_20261127_200204.jpg" alt="4"><div class="caption">👑 Момент 4 — Самая красивая именинница</div></div>
+  <div class="polaroid"><img src="IMG_20261127_200217.jpg" alt="5"><div class="caption">💫 Момент 5 — Всегда на одной волне</div></div>
+  <div class="polaroid"><img src="IMG_20261127_200232.jpg" alt="6"><div class="caption">🔥 Момент 6 — Наш легендарный вайб</div></div>
+  <div class="polaroid"><img src="IMG_20261127_200240.jpg" alt="7"><div class="caption">🌿 Момент 7 — Летние воспоминания</div></div>
+  <div class="polaroid"><img src="IMG_20261127_200248.jpg" alt="8"><div class="caption">⚡ Момент 8 — Движ и смех до слёз</div></div>
+  <div class="polaroid"><img src="IMG_20261127_201243.jpg" alt="9"><div class="caption">🎈 Момент 9 — Праздник всегда с нами</div></div>
   <h2>Зона Веселья</h2>
   <p class="subtitle">Немного интерактива для именинницы</p>
-
-  <div class="card">
-    <h3>🎉 Конфетти-пушка</h3>
-    <p>Нажми и запусти настоящий салют прямо на экране</p>
-    <button class="btn btn-pink" onclick="launchConfetti()">Запустить конфетти</button>
-  </div>
-
-  <div class="card">
-    <h3>🔮 Предсказание на 16 лет</h3>
-    <p>Жми и узнай, что тебя ждёт в новом году жизни</p>
-    <button class="btn btn-teal" onclick="showPrediction()">Загадать</button>
-    <div id="prediction" class="prediction-box"></div>
-  </div>
-
-  <div class="card">
-    <h3>🎈 Лопни шарики</h3>
-    <p>Успей лопнуть как можно больше шариков за 15 секунд</p>
-    <div class="game-stats">
-      <span>Счёт: <span id="score">0</span></span>
-      <span><span id="timer">15</span>с</span>
-    </div>
-    <div class="game-area" id="game-area">
-      <span id="game-msg">Жми «Старт игры»!</span>
-    </div>
-    <button class="btn btn-purple" id="start-btn" onclick="startGame()">Старт игры</button>
-  </div>
-
-  <div class="card">
-    <p class="final-text">
-      Инесса, с днём рождения! 16 — это классный возраст: уже достаточно взрослая, чтобы мечтать по-крупному, и всё ещё достаточно юная, чтобы наслаждаться каждой мелочью.<br><br>
-      Даже несмотря на расстояние между странами, я всегда рядом! Пусть этот год принесёт много смеха, крутых открытий, верных друзей и исполнения самых заветных желаний. Оставайся такой же яркой, искренней и неповторимой! 💛
-    </p>
-    <div class="signature">— с любовью, Настя ✨</div>
-  </div>
+  <div class="card"><h3>🎉 Конфетти-пушка</h3><p>Нажми и запусти настоящий салют прямо на экране</p><button type="button" class="btn btn-pink" id="confetti-btn">Запустить конфетти</button></div>
+  <div class="card"><h3>🔮 Предсказание на 16 лет</h3><p>Жми и узнай, что тебя ждёт в новом году жизни</p><button type="button" class="btn btn-teal" id="pred-btn">Загадать</button><div id="prediction" class="prediction-box"></div></div>
+  <div class="card"><h3>🎈 Лопни шарики</h3><p>Успей лопнуть как можно больше шариков за 15 секунд</p><div class="game-stats"><span>Счёт: <span id="score">0</span></span><span><span id="timer">15</span>с</span></div><div class="game-area" id="game-area"><span id="game-msg">Жми «Старт игры»!</span></div><button type="button" class="btn btn-purple" id="start-btn">Старт игры</button></div>
+  <div class="card"><p class="final-text">Инесса, с днём рождения! 16 — это классный возраст: уже достаточно взрослая, чтобы мечтать по-крупному, и всё ещё достаточно юная, чтобы наслаждаться каждой мелочью.<br><br>Даже несмотря на расстояние между странами, я всегда рядом! Пусть этот год принесёт много смеха, крутых открытий, верных друзей и исполнения самых заветных желаний. Оставайся такой же яркой, искренней и неповторимой! 💛</p><div class="signature">— с любовью, Настя ✨</div></div>
 </div>
-
-<button class="music-btn" id="music-toggle" onclick="toggleMusic()">🔊 Включить музыку</button>
-
+<button type="button" class="music-btn" id="music-toggle">🔊 Включить музыку</button>
 <script>
-  const music = document.getElementById('bg-music');
-  const musicBtn = document.getElementById('music-toggle');
-  let isPlaying = false;
-  function toggleMusic() {
+document.addEventListener('DOMContentLoaded', function() {
+  var music = document.getElementById('bg-music');
+  var musicBtn = document.getElementById('music-toggle');
+  var isPlaying = false;
+  musicBtn.addEventListener('click', function() {
     if (isPlaying) {
       music.pause();
       musicBtn.textContent = '🔊 Включить музыку';
+      isPlaying = false;
     } else {
-      music.play();
-      musicBtn.textContent = '🔇 Выключить музыку';
+      music.play().then(function() {
+        musicBtn.textContent = '🔇 Выключить музыку';
+        isPlaying = true;
+      }).catch(function(e) {
+        alert('Нажми ещё раз или проверь звук на телефоне');
+      });
     }
-    isPlaying = !isPlaying;
-  }
+  });
 
-  const predictions = [
+  var predictions = [
     "В этом году ты станешь ещё увереннее в себе 💪",
     "Тебя ждёт невероятное путешествие и встреча со мной ✈️",
     "Исполнится твоя самая смелая мечта ✨",
     "Этот год принесёт море поводов для смеха и крутых знакомств 🌟",
     "Удача будет на твоей стороне во всех начинаниях 🍀"
   ];
-  function showPrediction() {
-    const box = document.getElementById('prediction');
-    const random = predictions[Math.floor(Math.random() * predictions.length)];
-    box.textContent = random;
+  document.getElementById('pred-btn').addEventListener('click', function() {
+    var box = document.getElementById('prediction');
+    box.textContent = predictions[Math.floor(Math.random() * predictions.length)];
     box.style.display = 'block';
-  }
+  });
 
-  let score = 0, timeLeft = 15, gameInterval, spawnInterval;
-  const balloons = ['🎈', '🩷', '💜', '💛', '🩵'];
-  function startGame() {
+  var canvas = document.getElementById('confetti-canvas');
+  var ctx = canvas.getContext('2d');
+  var particles = [];
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resize); resize();
+  function launchConfetti() {
+    var colors = ['#ff2e93', '#ffd166', '#38ef7d', '#647dee', '#ff5e62'];
+    for (var i = 0; i < 90; i++) {
+      particles.push({ x: Math.random() * canvas.width, y: -10, r: Math.random() * 6 + 4, c: colors[Math.floor(Math.random() * colors.length)], vx: (Math.random() - 0.5) * 4, vy: Math.random() * 4 + 2 });
+    }
+  }
+  function updateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (var i = particles.length - 1; i >= 0; i--) {
+      var p = particles[i];
+      p.x += p.vx; p.y += p.vy;
+      ctx.fillStyle = p.c;
+      ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
+      if (p.y > canvas.height) particles.splice(i, 1);
+    }
+    requestAnimationFrame(updateConfetti);
+  }
+  updateConfetti();
+  document.getElementById('confetti-btn').addEventListener('click', launchConfetti);
+
+  var score = 0, timeLeft = 15, gameInterval, spawnInterval;
+  var balloons = ['🎈', '🩷', '💜', '💛', '🩵'];
+  document.getElementById('start-btn').addEventListener('click', function() {
     clearInterval(gameInterval);
     clearInterval(spawnInterval);
     score = 0; timeLeft = 15;
     document.getElementById('score').textContent = score;
     document.getElementById('timer').textContent = timeLeft;
-    const area = document.getElementById('game-area');
+    var area = document.getElementById('game-area');
     area.innerHTML = '';
-
-    spawnInterval = setInterval(() => {
-      const b = document.createElement('div');
+    spawnInterval = setInterval(function() {
+      var b = document.createElement('div');
       b.className = 'balloon';
       b.textContent = balloons[Math.floor(Math.random() * balloons.length)];
-      b.style.left = Math.random() * 80 + '%';
-      b.onclick = () => {
+      b.style.left = Math.random() * 78 + '%';
+      b.addEventListener('pointerdown', function() {
         score++;
         document.getElementById('score').textContent = score;
         b.remove();
-      };
+      });
       area.appendChild(b);
-      setTimeout(() => b.remove(), 2600);
+      setTimeout(function() { if (b.parentNode) b.remove(); }, 2600);
     }, 450);
-
-    gameInterval = setInterval(() => {
+    gameInterval = setInterval(function() {
       timeLeft--;
       document.getElementById('timer').textContent = timeLeft;
       if (timeLeft <= 0) {
         clearInterval(gameInterval);
         clearInterval(spawnInterval);
-        area.innerHTML = `<span>Финиш! Счёт: ${score} 🎈</span>`;
+        area.innerHTML = '<span>Финиш! Счёт: ' + score + ' 🎈</span>';
         launchConfetti();
       }
     }, 1000);
-  }
-
-  const canvas = document.getElementById('confetti-canvas');
-  const ctx = canvas.getContext('2d');
-  let particles = [];
-  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-  window.addEventListener('resize', resize); resize();
-
-  function launchConfetti() {
-    const colors = ['#ff2e93', '#ffd166', '#38ef7d', '#647dee', '#ff5e62'];
-    for (let i = 0; i < 90; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: -10,
-        r: Math.random() * 6 + 4,
-        c: colors[Math.floor(Math.random() * colors.length)],
-        vx: (Math.random() - 0.5) * 4,
-        vy: Math.random() * 4 + 2
-      });
-    }
-  }
-  function updateConfetti() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    particles.forEach((p, idx) => {
-      p.x += p.vx; p.y += p.vy;
-  
+  });
+});
+</script>
