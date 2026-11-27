@@ -1,0 +1,200 @@
+}
+  @keyframes floatUp {
+    from { transform: translateY(250px); }
+    to { transform: translateY(-60px); }
+  }
+
+  /* Финальная открытка */
+  .final-text {
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: #f3efff;
+    text-align: center;
+  }
+  .signature {
+    margin-top: 18px;
+    font-weight: 700;
+    color: #ff758c;
+    font-size: 1.1rem;
+  }
+
+  /* Плавающая кнопка музыки */
+  .music-btn {
+    position: fixed;
+    bottom: 22px;
+    left: 20px;
+    background: #ffd166;
+    color: #1f1a38;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 20px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    cursor: pointer;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #confetti-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 998;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<audio id="bg-music" src="music.mp3" loop></audio>
+
+<div class="container">
+  <h1>С 16-летием, Инесса! 🎂</h1>
+  <p class="subtitle">Самые яркие моменты вместе 📸</p>
+
+  <!-- Лента фото -->
+  <div class="polaroid"><img src="1.jpg" alt="Момент 1"><div class="caption">✨ Момент 1 — Наши лучшие селфи</div></div>
+  <div class="polaroid"><img src="2.jpg" alt="Момент 2"><div class="caption">🌙 Момент 2 — Вечерние прогулки</div></div>
+  <div class="polaroid"><img src="3.jpg" alt="Момент 3"><div class="caption">🌅 Момент 3 — Атмосферный закат</div></div>
+  <div class="polaroid"><img src="4.jpg" alt="Момент 4"><div class="caption">👑 Момент 4 — Самая красивая именинница</div></div>
+  <div class="polaroid"><img src="5.jpg" alt="Момент 5"><div class="caption">💫 Момент 5 — Всегда на одной волне</div></div>
+  <div class="polaroid"><img src="6.jpg" alt="Момент 6"><div class="caption">🔥 Момент 6 — Наш легендарный вайб</div></div>
+  <div class="polaroid"><img src="7.jpg" alt="Момент 7"><div class="caption">🌿 Момент 7 — Летние воспоминания</div></div>
+  <div class="polaroid"><img src="8.jpg" alt="Момент 8"><div class="caption">⚡ Момент 8 — Движ и смех до слёз</div></div>
+  <div class="polaroid"><img src="9.jpg" alt="Момент 9"><div class="caption">🎈 Момент 9 — Праздник всегда с нами</div></div>
+
+  <!-- Зона веселья -->
+  <h2>Зона Веселья</h2>
+  <p class="subtitle">Немного интерактива для именинницы</p>
+
+  <div class="card">
+    <h3>🎉 Конфетти-пушка</h3>
+    <p>Нажми и запусти настоящий салют прямо на экране</p>
+    <button class="btn btn-pink" onclick="launchConfetti()">Запустить конфетти</button>
+  </div>
+
+  <div class="card">
+    <h3>🔮 Предсказание на 16 лет</h3>
+    <p>Жми и узнай, что тебя ждёт в новом году жизни</p>
+    <button class="btn btn-teal" onclick="showPrediction()">Загадать</button>
+    <div id="prediction" class="prediction-box"></div>
+  </div>
+
+  <div class="card">
+    <h3>🎈 Лопни шарики</h3>
+    <p>Успей лопнуть как можно больше шариков за 15 секунд</p>
+    <div class="game-stats">
+      <span>Счёт: <span id="score">0</span></span>
+      <span><span id="timer">15</span>с</span>
+    </div>
+    <div class="game-area" id="game-area">
+      <span id="game-msg">Жми «Старт игры»!</span>
+    </div>
+    <button class="btn btn-purple" id="start-btn" onclick="startGame()">Старт игры</button>
+  </div>
+
+  <!-- Финальное поздравление -->
+  <div class="card">
+    <p class="final-text">
+      Инесса, с днём рождения! 16 — это классный возраст: уже достаточно взрослая, чтобы мечтать по-крупному, и всё ещё достаточно юная, чтобы наслаждаться каждой мелочью.<br><br>
+      Даже несмотря на расстояние между странами, я всегда рядом! Пусть этот год принесёт много смеха, крутых открытий, верных друзей и исполнения самых заветных желаний. Оставайся такой же яркой, искренней и неповторимой! 💛
+    </p>
+    <div class="signature">— с любовью, твоя подруга ✨</div>
+  </div>
+</div>
+
+<button class="music-btn" id="music-toggle" onclick="toggleMusic()">🔊 Включить музыку</button>
+
+<script>
+  // Музыка
+  const music = document.getElementById('bg-music');
+  const musicBtn = document.getElementById('music-toggle');
+  let isPlaying = false;
+  function toggleMusic() {
+    if (isPlaying) {
+      music.pause();
+      musicBtn.textContent = '🔊 Включить музыку';
+    } else {
+      music.play();
+      musicBtn.textContent = '🔇 Выключить музыку';
+    }
+    isPlaying = !isPlaying;
+  }
+
+  // Предсказания
+  const predictions = [
+    "В этом году ты станешь ещё увереннее в себе 💪",
+    "Тебя ждёт невероятное путешествие и встреча со мной ✈️",
+    "Исполнится твоя самая смелая мечта ✨",
+    "Этот год принесёт море поводов для смеха и крутых знакомств 🌟",
+    "Удача будет на твоей стороне во всех начинаниях 🍀"
+  ];
+  function showPrediction() {
+    const box = document.getElementById('prediction');
+    const random = predictions[Math.floor(Math.random() * predictions.length)];
+    box.textContent = random;
+    box.style.display = 'block';
+  }
+
+  // Игра с шариками
+  let score = 0, timeLeft = 15, gameInterval, spawnInterval;
+  const balloons = ['🎈', '🩷', '💜', '💛', '🩵'];
+  function startGame() {
+    clearInterval(gameInterval);
+    clearInterval(spawnInterval);
+    score = 0; timeLeft = 15;
+    document.getElementById('score').textContent = score;
+    document.getElementById('timer').textContent = timeLeft;
+    const area = document.getElementById('game-area');
+    area.innerHTML = '';
+
+    spawnInterval = setInterval(() => {
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      b.textContent = balloons[Math.floor(Math.random() * balloons.length)];
+      b.style.left = Math.random() * 80 + '%';
+      b.onclick = () => {
+        score++;
+        document.getElementById('score').textContent = score;
+        b.remove();
+      };
+      area.appendChild(b);
+      setTimeout(() => b.remove(), 2600);
+    }, 450);
+
+    gameInterval = setInterval(() => {
+      timeLeft--;
+      document.getElementById('timer').textContent = timeLeft;
+      if (timeLeft <= 0) {
+        clearInterval(gameInterval);
+        clearInterval(spawnInterval);
+        area.innerHTML = `<span>Финиш! Счёт: ${score} 🎈</span>`;
+        launchConfetti();
+      }
+    }, 1000);
+  }
+
+  // Конфетти
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resize); resize();
+
+  function launchConfetti() {
+    const colors = ['#ff2e93', '#ffd166', '#38ef7d', '#647dee', '#ff5e62'];
+    for (let i = 0; i < 90; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: -10,
+        r: Math.random() * 6 + 4,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: Math.random() * 4 + 2
+      });
+    }
+  }
+  function updateConfetti() {
